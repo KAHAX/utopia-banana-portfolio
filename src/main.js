@@ -1321,9 +1321,8 @@ function renderHeroLayer() {
   heroLayer.canvas.style.display = visible ? 'block' : 'none';
   if (!visible) return;
   measureHeroLayer();
-  // Render the showcase & slides hero consistently with anchorCam so closing slides never jumps on the final frame.
-  const heroCam = (S.mode === 'slides' || S.mode === 'showcase' || S.heroMix > 0.001) && anchorCam ? anchorCam : camera;
-  heroLayer.renderer.render(heroLayer.scene, heroCam);
+  // Render heroLayer consistently with anchorCam across dispense/showcase/slides/returning so mode transitions never jump a single frame.
+  heroLayer.renderer.render(heroLayer.scene, anchorCam || camera);
 }
 
 /** the product moves between the street and the canvas in front of the deck */
@@ -3924,7 +3923,7 @@ function frame() {
   /* 5 — mouse parallax: the frame is alive without letting the scene be spun */
   parallax.x += (parallax.tx - parallax.x) * Math.min(1, dt * 3.2);
   parallax.y += (parallax.ty - parallax.y) * Math.min(1, dt * 3.2);
-  const wantAmp = S.mode === 'home' ? 0.05 : 0.03;
+  const wantAmp = S.mode === 'home' ? 0.05 : (S.mode === 'machine' || S.mode === 'picking' || S.mode === 'mailbox') ? 0.03 : 0;
   S.parallaxAmp = THREE.MathUtils.damp(S.parallaxAmp ?? wantAmp, wantAmp, 5, dt);
   const amp = S.parallaxAmp;
   camPosition(cam, camera.position);
