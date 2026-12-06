@@ -129,7 +129,7 @@ const cam = {
 const VIEWS = {
   home: {
     key: 'home',
-    tgt: [-0.25, 1.20, -0.10], theta: -0.555, phi: 1.300,
+    tgt: [0, 1.20, 0], theta: -0.555, phi: 1.300,
     /* the width of the world that has to be visible at the machine's own plane.
        It was 7.2, which left the machine a long way off on a tablet held
        upright: the picture was showing the whole island and the machine was
